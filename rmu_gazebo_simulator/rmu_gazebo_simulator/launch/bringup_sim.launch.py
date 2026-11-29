@@ -39,10 +39,11 @@ def generate_launch_description():
             pkg_cod2027_sentry,
             "resource",
             "xmacro",
-            "cod27_sentry.sdf.xmacro",
+            "cod27_sentry_omni.sdf.xmacro",
         ),
         description=(
-            "Path to the robot SDF xmacro file. Default: cod27_sentry."
+            "Path to the robot SDF xmacro file. "
+            "Default: cod27_sentry_omni."
         ),
     )
 

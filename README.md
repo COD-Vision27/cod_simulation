@@ -16,19 +16,19 @@
 | 项目 | 当前值 |
 | --- | --- |
 | 默认世界 | `rmul_2027` |
-| 默认机器人描述 | `cod2027_sentry/resource/xmacro/cod27_sentry.sdf.xmacro` |
+| 默认机器人描述 | `cod2027_sentry/resource/xmacro/cod27_sentry_omni.sdf.xmacro` |
 | Gazebo 机器人名 | `robot` |
 | 阵营/颜色 | `red` |
 | 出生点 | `(-4.53172579, 2.50133224, 0.15)` |
 | 初始朝向 | `yaw = pi / 2` |
-| 底盘控制 | `PointMassControl`，水平速度和偏航角速度直接控制，竖直方向使用物理仿真 |
+| 底盘控制 | `OmniDrive`，双舵轮驱动 + 双球体等效全向支撑轮，轮地接触参与动力学 |
 | 初始底盘跟随 | `follow_yaw: false`，收到 `FOLLOW_GIMBAL` 指令后才进入跟随模式 |
 
 `bringup_sim.launch.py` 会同时启动 Gazebo、机器人模型、机器人控制节点、
 `robot_state_publisher`、Gazebo/ROS 话题桥、传感器坐标系规范化节点、
 `/Odometry -> TF` 转换节点和 1v1 裁判系统。**不会自动启动 RViz2**。
 
-默认的 `cod27_sentry` 模型包含工业相机和 Livox MID360，不包含可运动的云台、
+默认的 `cod27_sentry_omni` 模型包含工业相机和 Livox MID360，不包含可运动的云台、
 射击机构或 2D 雷达。需要这些部件时，可通过 `robot_xmacro` 参数切换到其他
 机器人描述。
 
@@ -145,7 +145,7 @@ rmul_2026  rmuc_2026  rmul_2027  rmuc_2027
 
 ### 切换机器人描述
 
-`bringup_sim.launch.py` 默认使用 `cod27_sentry`，可以通过 `robot_xmacro`
+`bringup_sim.launch.py` 默认使用 `cod27_sentry_omni`，可以通过 `robot_xmacro`
 传入其他 XMacro 文件的绝对路径。例如：
 
 ```bash
@@ -154,7 +154,9 @@ ros2 launch rmu_gazebo_simulator bringup_sim.launch.py \
 ```
 
 `simple_chassis_robot` 包含 RPLIDAR A2 和 MID360，适合测试 2D/3D 雷达和底盘
-运动；它同样使用 `PointMassControl`。`cod27_sentry` 是当前默认的完整外观模型。
+运动；它使用 `PointMassControl`。`cod27_sentry_omni` 是当前默认的完整外观模型，
+由两个可转向驱动轮和两个全向支撑轮提供轮地接触；支撑轮用单个低摩擦球体碰撞
+等效（滚轮只保留外观），物理开销只有逐滚轮建模的 1/4，整套仿真能跑满 RTF 1.0。
 
 ## ROS 接口
 
@@ -223,8 +225,17 @@ ros2 run rmoss_gz_base test_shoot_cmd.py --ros-args \
 `odom_to_tf.py` 将其转换成 `odom -> baselink`：
 
 - 默认 `child_frame_id` 为 `baselink`。
-- `zero_on_start=true`，收到第一帧里程计后把该帧位置作为 `odom` 原点；朝向保留
-  世界姿态。
+- `zero_on_start=true`，把第一帧 `/Odometry` 的位姿（位置和朝向）作为 `odom`
+  原点，`odom -> baselink` 启动时为单位变换，使里程计初始位置与机器人初始位置
+  重合。
+- `publish_initial_pose=true`，导航栈的 `map -> odom` 一出现就用出生位姿发布
+  `/initialpose`，让 `map` 中的机器人初始位姿立即等于仿真出生点，不用等 GICP
+  自己收敛（收敛前 `map -> odom` 是 GICP 的 `init_pose`，带安装俯仰角，local
+  costmap 的静态地图会被烤歪）。真实 `/Odometry` 出现后不再干预。为了让 GICP
+  在 LIO 初始化前就能接受 `/initialpose`，会先发一帧空点云到
+  `/cloud_registered`，只用于记录 scan frame，不参与配准。
+- 真实 `/Odometry` 出现前，`odom_to_tf` 会先按单位变换发布 `odom -> baselink`，
+  这样导航栈启动后即使 LIO 还没初始化完，也能拿到完整的 TF 链。
 - 输入 frame_id 和 child_frame_id 中的 `/` 前缀会被去掉。
 - `robot_state_publisher` 根据 XMacro 生成的 URDF 发布 `baselink` 到各传感器和
   云台坐标系的变换。
@@ -314,7 +325,3 @@ ros2 run rmu_gazebo_simulator mesh_to_pcd.py \
 ros2 launch rmu_gazebo_simulator bringup_sim.launch.py --show-args
 ```
 
-## 许可证
-
-各子包沿用其目录中的许可证，例如 `rmu_gazebo_simulator` 为 Apache-2.0，
-`cod2027_sentry` 为 MIT。模型、贴图和第三方资源的版权归对应作者所有。

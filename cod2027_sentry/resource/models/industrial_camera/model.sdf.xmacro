@@ -16,10 +16,6 @@
             <visual name="visual">
                 <xmacro_block name="geometry_mesh" uri="model://industrial_camera/meshes/industrial_camera.dae"/>
             </visual>
-            <collision name="collision">
-                <pose>0.025 0 0 0 0 0</pose>
-                <xmacro_block name="geometry_box" x="0.08" y="0.025" z="0.033" />
-            </collision>
             <sensor name="${prefix}industrial_camera" type="camera">
                 <always_on>1</always_on>
                 <update_rate>${update_rate}</update_rate>

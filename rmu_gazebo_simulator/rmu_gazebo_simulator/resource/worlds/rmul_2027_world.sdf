@@ -1,6 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <sdf version='1.7'>
   <world name='default'>
+    <physics name='simulation' default='true' type='ignored'>
+      <!-- 0.002（500 Hz）。步长下限由传感器决定：mid360 的 IMU 是 200 Hz，
+           物理必须 >= 200 Hz 才能喂满它，所以不能再往 0.01 放。
+           以前"步长越小越顺"的结论，真正的原因是 20 滚轮支撑轮的 40 个
+           小 body 在粗步长下解不干净；支撑轮换成单球低摩擦等效后，
+           0.002 / 0.004 / 0.01 实测完全一样顺（直线速度波纹 0.00%、
+           航向零漂移；自转跟踪 94.5%、波纹 0.2~0.3%），
+           而纯物理的原始 RTF 从 1.12 提到 4.28，给传感器和 GUI 留出了余量。
+           注：gz 的默认步长就是 0.001，其他 world 文件没覆盖所以走默认。 -->
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+
     <!-- Physics -->
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
     </plugin>
@@ -23,7 +36,7 @@
 
     <light type='directional' name='direct_light'>
       <visualize>false</visualize>
-      <cast_shadows>true</cast_shadows>
+      <cast_shadows>false</cast_shadows>
       <pose>0 0 10 0 0 0</pose>
       <diffuse>1.0 1.0 1.0 1</diffuse>
       <specular>0.5 0.5 0.5 1</specular>

@@ -5461,7 +5461,7 @@
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_385">
         <transparency>0.00999999</transparency>
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7043,7 +7043,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_498">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7057,7 +7057,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_499">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7071,7 +7071,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_500">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7085,7 +7085,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_501">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7099,7 +7099,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_502">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7113,7 +7113,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_503">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -7127,7 +7127,7 @@
         </material>
       </visual>
       <visual name="base_link_fixed_joint_lump__Yaw_1_visual_504">
-        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.57079632679 0.261799387799 -3.12848373717</pose>
+        <pose>-0.143297304222 -0.118595894542 0.182743419936 1.56401087271 -0.261756427739 -3.12848388806</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -8483,7 +8483,121 @@
         <update_rate>200</update_rate>
       </sensor>
     </link>
-    <xmacro_block name="mid360_sensor_only" prefix="" parent="baselink" pose="-0.143297304 -0.118595895 0.18274342 0 -0.261799 0" update_rate="20" samples="1875" />
+
+    <!-- TF-only wheel frames. Geometry remains lumped into baselink and the
+         chassis is still driven by PointMassControl; these links preserve the
+         wheel hierarchy from cod27_sentry.urdf for robot_state_publisher. -->
+    <link name="Angle_1">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="Angle_2">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="Speed_1">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="Speed_2">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="Omni_1">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="Omini_2">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <joint name="Angle_1_joint" type="fixed">
+      <pose relative_to="baselink">0.195 -0.195 0.0938 0 0 0</pose>
+      <parent>baselink</parent>
+      <child>Angle_1</child>
+    </joint>
+    <joint name="Angle_2_joint" type="fixed">
+      <pose relative_to="baselink">-0.195 0.195 0.0938 0 0 0</pose>
+      <parent>baselink</parent>
+      <child>Angle_2</child>
+    </joint>
+    <joint name="Speed_1_joint" type="fixed">
+      <pose relative_to="Angle_1">0.0463942 -0.00812322 -0.1082 0 -1.5707963 -0.1733341</pose>
+      <parent>Angle_1</parent>
+      <child>Speed_1</child>
+    </joint>
+    <joint name="Speed_2_joint" type="fixed">
+      <pose relative_to="Angle_2">-0.0463942 0.00812322 -0.1082 0 1.5707963 -0.1733341</pose>
+      <parent>Angle_2</parent>
+      <child>Speed_2</child>
+    </joint>
+    <joint name="Omni_1_joint" type="fixed">
+      <pose relative_to="baselink">-0.215135 -0.213579 0.003 0 1.5707963 0.6806784</pose>
+      <parent>baselink</parent>
+      <child>Omni_1</child>
+    </joint>
+    <joint name="Omni_2_joint" type="fixed">
+      <pose relative_to="baselink">0.215135 0.213579 0.003 0 -1.5707963 0.6806784</pose>
+      <parent>baselink</parent>
+      <child>Omini_2</child>
+    </joint>
+
+    <xmacro_block name="mid360_sensor_only" prefix="" parent="baselink" pose="-0.143297304 -0.118595895 0.18274342 0 0.261799 0" update_rate="20" samples="1875" />
     <xmacro_block name="industrial_camera" prefix="front_" parent="gimbal_pitch" pose="0.212285615 -0.183450003 0.0239074019 0 0 3.14159265" update_rate="30" horizontal_fov="1" width="1920" height="1080" />
     <plugin filename="PointMassControl" name="gz::sim::systems::PointMassControl">
       <link_name>baselink</link_name>

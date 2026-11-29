@@ -29,6 +29,13 @@ target_link_libraries(PointMassControl
   gz-sim8::gz-sim8
 )
 
+# for plugins OmniDrive（双舵轮驱动 + 被动全向支撑轮）
+add_library(OmniDrive SHARED plugins/omni_drive/OmniDrive.cc)
+
+target_link_libraries(OmniDrive
+  gz-sim8::gz-sim8
+)
+
 # for plugins ProjectileShooter
 add_library(ProjectileShooter SHARED plugins/projectile_shooter/ProjectileShooter.cc)
 
@@ -44,7 +51,7 @@ target_link_libraries(LightBarController
 
 
 # Install plugins
-install(TARGETS MecanumDrive2 PointMassControl ProjectileShooter LightBarController
+install(TARGETS MecanumDrive2 PointMassControl OmniDrive ProjectileShooter LightBarController
     DESTINATION plugins
 )
 

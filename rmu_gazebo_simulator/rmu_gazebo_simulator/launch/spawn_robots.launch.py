@@ -166,6 +166,16 @@ def launch_setup(context, *args, **kwargs):
                     "use_sim_time": True,
                     "child_frame_id": "baselink",
                     "odom_topic": "/Odometry",
+                    "zero_on_start": True,
+                    # 导航栈启动时用出生位姿发一次 /initialpose，让 map->odom
+                    # 立刻等于机器人初始位姿，而不是等 GICP 自己收敛。
+                    "publish_initial_pose": True,
+                    "map_frame": "map",
+                    "odom_frame": "odom",
+                    "spawn_x": float(robot["x_pose"]),
+                    "spawn_y": float(robot["y_pose"]),
+                    "spawn_z": float(robot["z_pose"]),
+                    "spawn_yaw": float(robot["yaw"]),
                 }
             ],
             remappings=[],
@@ -212,10 +222,11 @@ def generate_launch_description():
             pkg_cod2027_sentry,
             "resource",
             "xmacro",
-            "cod27_sentry.sdf.xmacro",
+            "cod27_sentry_omni.sdf.xmacro",
         ),
         description=(
-            "Path to the robot SDF xmacro file. Default: cod27_sentry."
+            "Path to the robot SDF xmacro file. "
+            "Default: cod27_sentry_omni."
         ),
     )
 

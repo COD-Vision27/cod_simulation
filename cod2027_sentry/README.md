@@ -14,7 +14,34 @@ SMBU PolarBear Team robot description package for RoboMaster 2025.
 
 当前机器人描述文件基于 [rmua19_standard_robot](https://github.com/robomaster-oss/rmoss_gz_resources/tree/humble/resource/models/rmua19_standard_robot) 进行二次编辑，加入了工业相机和激光雷达等传感器。
 
-- [simple_chassis_robot](./resource/xmacro/simple_chassis_robot.sdf.xmacro)（**默认**）
+- [cod27_sentry_omni](./resource/xmacro/cod27_sentry_omni.sdf.xmacro)（仿真默认）
+
+    基于完整 `cod27_sentry` 外观模型生成。两个副对角舵轮由 `OmniDrive` 插件驱动，
+    每个舵轮包含独立转向和驱动关节。两个主对角全向支撑轮用**单个低摩擦球体碰撞**
+    等效（`mu=0.05`，滚轮只保留外观并随轮毂一起转），球半径由"接触面与驱动轮
+    严格共面"反推得到 0.0674 m。车体碰撞盒高于轮地接触面 5 mm，工业相机只保留
+    传感器和可视模型，不参与碰撞。
+
+    支撑轮不再用 20 个独立滚轮建模，是因为滚轮的棱面接触既贵又抖：模型从
+    49 link / 48 joint 降到 9 link / 8 joint，纯物理原始 RTF 从 1.12 提到 4.28，
+    整套仿真（真场地 + 传感器 + 桥）从 RTF 0.68 回到 1.00；直线速度波纹 0.05% → 0%，
+    航向漂移 0.8° → 0°，自转波纹 10.1% → 0.26%，自转起到 90% 指令的时间 1.56 s → 0.50 s。
+    支撑球与驱动轮的接触面高度差非常敏感，必须严格共面（生成脚本里
+    `SUPPORT_CONTACT_CLEARANCE` 有实测数据），差 0.1 mm 驱动轮就会卸载打滑。
+
+    修改轮组参数后重新生成模型：
+
+    ```bash
+    python3 scripts/build_menagerie_omni_xmacro.py
+    # 需要真实滚轮接触（很贵，仅用于对照）时：
+    python3 scripts/build_menagerie_omni_xmacro.py --support rollers
+    ```
+
+    生成脚本同时负责写回 `OmniDrive` 调参、关节速度限位和传感器降配
+    （mid360 10 Hz / 312 线、工业相机流关闭），改这些地方请改脚本，
+    不要直接改生成出来的 xmacro，否则下次重新生成就会丢。
+
+- [simple_chassis_robot](./resource/xmacro/simple_chassis_robot.sdf.xmacro)
 
     只有一块 580×580mm 的正方形底盘，轮组为副对角线动力舵轮 + 主对角线无动力全向轮，
     搭载 rplidar_a2（2D 雷达）和 Livox mid360（3D 雷达，扫描中心离地 210mm，rpy 与原模型一致）。
@@ -23,7 +50,7 @@ SMBU PolarBear Team robot description package for RoboMaster 2025.
     驱动为**质点式控制**（`PointMassControl` 插件，见 `rmoss_gz_plugins`）：
     水平方向（body 系 x/y）和偏航角速度直接赋值给 `baselink`，不受摩擦、轮子、悬挂等运动模型影响；
     垂直方向交给物理（重力 + 碰撞），所以能正常爬坡/下坡/落地，碰撞保持有效。
-    要切回轮式动力学：注释掉 `PointMassControl` + `OdometryPublisher`，放开 `MecanumDrive2` 即可。
+    需要轮地接触动力学时使用 `cod27_sentry_omni`。
 
 - [simulation_robot](./resource/xmacro/simulation_robot.sdf.xmacro)
 
